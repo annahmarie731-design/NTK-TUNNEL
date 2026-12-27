@@ -1,0 +1,56 @@
+package com.ntk.tunnel
+
+import android.graphics.Color
+import android.os.Bundle
+import android.view.Gravity
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    private var connected = false
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setBackgroundColor(Color.BLACK)
+            setPadding(48, 80, 48, 48)
+        }
+        val title = TextView(this).apply {
+            text = "🔑\nNTK TUNNEL"
+            textSize = 32f
+            setTextColor(Color.parseColor("#B388FF"))
+            gravity = Gravity.CENTER
+        }
+        val modes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf("SSH", "DNSTT", "V2RAY").forEach { name ->
+            modes.addView(Button(this).apply {
+                text = name
+                setTextColor(Color.WHITE)
+                setBackgroundColor(Color.parseColor("#4A148C"))
+            })
+        }
+        val status = TextView(this).apply {
+            text = "Disconnected"
+            textSize = 18f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            setPadding(0, 60, 0, 30)
+        }
+        val connect = Button(this).apply {
+            text = "CONNECT"
+            textSize = 22f
+            setTextColor(Color.WHITE)
+            setBackgroundColor(Color.parseColor("#7C4DFF"))
+            setPadding(80, 40, 80, 40)
+            setOnClickListener {
+                connected = !connected
+                text = if (connected) "DISCONNECT" else "CONNECT"
+                status.text = if (connected) "Connected" else "Disconnected"
+            }
+        }
+        layout.addView(title); layout.addView(modes)
+        layout.addView(status); layout.addView(connect)
+        setContentView(layout)
+    }
+}
